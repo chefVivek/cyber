@@ -1574,7 +1574,7 @@
                         <div class="contact-item-icon">📧</div>
                         <div>
                             <h4>Email Us</h4>
-                            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="86e5e9e8f2e7e5f2c6e5ffe4e3f4f5eeefe3eae2a8e5e9eb">[email&#160;protected]</a></p>
+                            <p>contact@cybershield.com</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -1655,7 +1655,7 @@
     </footer>
 
     <!-- ─── JAVASCRIPT ─── -->
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Scroll animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1689,4 +1689,13 @@
             e.preventDefault();
             const btn = e.target.querySelector('.form-submit');
             btn.textContent = '✓ Enquiry Sent!';
-            btn.style.background = '
+            btn.style.background = '#00ff88';
+            setTimeout(() => {
+                btn.textContent = 'Send Enquiry →';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
