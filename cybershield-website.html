@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberShield — Expert cybersecurity and data protection consultancy. Risk assessments, compliance, incident response, encryption, and security training.">
+    <meta name="keywords" content="cybersecurity, data protection, risk assessment, compliance, incident response, encryption, security training">
+    <title>CyberShield — Cybersecurity & Data Protection Consultancy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           CSS VARIABLES & RESET
+           ═══════════════════════════════════════════ */
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #0f1520;
+            --bg-card: #131a28;
+            --bg-card-hover: #182035;
+            --border: #1e2a3f;
+            --border-glow: #00d4ff22;
+            --cyan: #00d4ff;
+            --cyan-dim: #00d4ff88;
+            --cyan-glow: #00d4ff15;
+            --green: #00ff88;
+            --green-dim: #00ff8866;
+            --amber: #ffaa00;
+            --red: #ff4444;
+            --text-primary: #e8edf5;
+            --text-secondary: #8a95a8;
+            --text-dim: #4a5568;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--cyan); color: var(--bg-primary); }
+
+        a { color: var(--cyan); text-decoration: none; transition: all 0.3s ease; }
+        a:hover { color: var(--green); }
+
+        img { max-width: 100%; display: block; }
+
+        /* ═══════════════════════════════════════════
+           GLOBAL BACKGROUND EFFECTS
+           ═══════════════════════════════════════════ */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, #00d4ff08 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 100% 50%, #00ff8805 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 0% 80%, #00d4ff05 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Grid pattern overlay */
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Scanline effect */
+        .scanlines::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                #00d4ff02 2px,
+                #00d4ff02 4px
+            );
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* ═══════════════════════════════════════════
+           NAVIGATION
+           ═══════════════════════════════════════════ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #0a0e17cc;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled { background: #0a0e17ee; }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--cyan), #0088aa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 6px;
+            border: 1px solid #ffffff33;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: 8px 20px;
+            border-radius: 6px;
+            background: var(--cyan);
+            color: var(--bg-primary) !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover { background: var(--green); color: var(--bg-primary) !important; }
+        .nav-cta::after { display: none !important; }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ═══════════════════════════════════════════
+           SECTION COMMON
+           ═══════════════════════════════════════════ */
+        section { position: relative; z-index: 1; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .section-pad { padding: 120px 0; }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--cyan);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 580px;
+            line-height: 1.8;
+        }
+
+        /* ═══════════════════════════════════════════
+           ANIMATIONS
+           ═══════════════════════════════════════════ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--cyan); }
+            50% { border-color: transparent; }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px #00d4ff08; }
+            50% { box-shadow: 0 0 30px #00d4ff22, 0 0 60px #00d4ff11; }
+        }
+
+        @keyframes shield-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes count-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════════
+           HERO
+           ═══════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00d4ff0a 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-glow-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00ff880a 0%, transparent 70%);
+            bottom: -100px;
+            left: -150px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--cyan);
+            margin-bottom: 28px;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            position: relative;
+        }
+
+        .hero-badge .dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid var(--green-dim);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--cyan);
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            background: var(--cyan);
+            color: var(--bg-primary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover { background: var(--green); color: var(--bg-primary); transform: translateY(-2px); }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.92rem;
+            cursor: pointer;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* Hero visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .shield-container {
+            width: 340px;
+            height: 340px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shield-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+        }
+
+        .shield-ring:nth-child(1) {
+            inset: 0;
+            border-color: #00d4ff15;
+            animation: shield-rotate 20s linear infinite;
+        }
+
+        .shield-ring:nth-child(2) {
+            inset: 25px;
+            border-color: #00d4ff20;
+            border-style: dashed;
+            animation: shield-rotate 15s linear infinite reverse;
+        }
+
+        .shield-ring:nth-child(3) {
+            inset: 55px;
+            border-color: #00d4ff30;
+            animation: shield-rotate 25s linear infinite;
+        }
+
+        .shield-core {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #00d4ff22, #00d4ff08);
+            border: 1px solid #00d4ff44;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        .shield-core svg {
+            width: 48px;
+            height: 48px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* Floating nodes */
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            z-index: 3;
+        }
+
+        .node:nth-child(5) { top: -10px; right: 30px; animation: float 4s ease-in-out infinite; }
+        .node:nth-child(6) { bottom: 20px; left: -10px; animation: float 5s ease-in-out infinite 1s; }
+        .node:nth-child(7) { top: 40%; right: -20px; animation: float 6s ease-in-out infinite 2s; }
+        .node:nth-child(8) { bottom: -5px; right: 60px; animation: float 4.5s ease-in-out infinite 0.5s; }
+
+        /* ═══════════════════════════════════════════
+           STATS BAR
+           ═══════════════════════════════════════════ */
+        .stats-bar {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+            padding: 48px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 0 16px;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--cyan);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        /* ═══════════════════════════════════════════
+           SERVICES
+           ═══════════════════════════════════════════ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            border-color: #00d4ff33;
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: #00d4ff0d;
+            border: 1px solid #00d4ff1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: #00d4ff18;
+            border-color: #00d4ff33;
+        }
+
+        .service-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--cyan);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════
+           ABOUT / WHY US
+           ═══════════════════════════════════════════ */
+        .about-section { background: var(--bg-secondary); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .about-features { display: flex; flex-direction: column; gap: 24px; }
+
+        .about-feature {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            background: var(--bg-card);
+            border-color: var(--border);
+        }
+
+        .about-feature-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 10px;
+            background: #00d4ff0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .about-feature h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .about-feature p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        /* Terminal window */
+        .terminal {
+            background: #0c1018;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #00000066;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 18px;
+            background: #0f141e;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f57; }
+        .terminal-dot.yellow { background: #febc2e; }
+        .terminal-dot.green { background: #28c840; }
+
+        .terminal-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            margin-left: 8px;
+        }
+
+        .terminal-body {
+            padding: 24px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 2;
+        }
+
+        .terminal-line { color: var(--text-secondary); }
+        .terminal-line .prompt { color: var(--green); }
+        .terminal-line .cmd { color: var(--text-primary); }
+        .terminal-line .flag { color: var(--cyan); }
+        .terminal-line .result { color: var(--amber); }
+        .terminal-line .success { color: var(--green); }
+
+        /* ═══════════════════════════════════════════
+           PROCESS
+           ═══════════════════════════════════════════ */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+        }
+
+        .process-card {
+            text-align: center;
+            padding: 36px 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover {
+            border-color: #00d4ff33;
+            transform: translateY(-4px);
+        }
+
+        .process-num {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--cyan);
+            letter-spacing: 0.15em;
+            margin-bottom: 20px;
+        }
+
+        .process-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #00d4ff0d;
+            border: 1px solid #00d4ff1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.4rem;
+        }
+
+        .process-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .process-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* ═══════════════════════════════════════════
+           TESTIMONIALS
+           ═══════════════════════════════════════════ */
+        .testimonials { background: var(--bg-secondary); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover { border-color: #00d4ff22; }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 16px;
+            color: var(--amber);
+            font-size: 0.85rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), #0088aa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--bg-primary);
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════════
+           CERTIFICATIONS
+           ═══════════════════════════════════════════ */
+        .certs-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 48px;
+        }
+
+        .cert-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 24px 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .cert-badge:hover { border-color: #00d4ff33; transform: translateY(-2px); }
+
+        .cert-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #00d4ff0d;
+            border: 1px solid #00d4ff1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .cert-desc {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        /* ═══════════════════════════════════════════
+           BLOG PREVIEW
+           ═══════════════════════════════════════════ */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 56px;
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .blog-card:hover {
+            border-color: #00d4ff33;
+            transform: translateY(-4px);
+        }
+
+        .blog-thumb {
+            height: 180px;
+            background: linear-gradient(135deg, #0f1a2e, #162040);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, var(--bg-card));
+        }
+
+        .blog-body { padding: 24px; }
+
+        .blog-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--cyan);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════════
+           CONTACT
+           ═══════════════════════════════════════════ */
+        .contact-section { background: var(--bg-secondary); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            margin-top: 48px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 10px;
+            background: #00d4ff0d;
+            border: 1px solid #00d4ff1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .contact-item h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row { display: flex; gap: 16px; }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px #00d4ff11;
+        }
+
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group select option { background: var(--bg-primary); }
+
+        .form-submit {
+            align-self: flex-start;
+            padding: 14px 36px;
+            border-radius: 8px;
+            background: var(--cyan);
+            color: var(--bg-primary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover { background: var(--green); transform: translateY(-2px); }
+
+        /* ═══════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════ */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+        }
+
+        .footer-links a:hover { color: var(--cyan); }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; gap: 48px; }
+            .hero-visual { order: -1; }
+            .shield-container { width: 260px; height: 260px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 48px; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .section-pad { padding: 80px 0; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border);
+                padding: 24px 32px;
+                gap: 20px;
+            }
+            .services-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .stat-item { border-right: none; }
+            .process-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+            .certs-row { gap: 16px; }
+            .cert-badge { min-width: 120px; padding: 16px 20px; }
+            .hero-visual { display: none; }
+        }
+    </style>
+</head>
+<body class="scanlines">
+    <div class="grid-bg"></div>
+
+    <!-- ─── NAVIGATION ─── -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🛡</div>
+                CyberShield
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#testimonials">Clients</a></li>
+                <li><a href="#blog">Insights</a></li>
+                <li><a href="#contact" class="nav-cta">Get Protected</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="fade-in">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        Protecting businesses since 2016
+                    </div>
+                    <h1>Your digital fortress<br>against <em>cyber threats</em></h1>
+                    <p class="hero-desc">
+                        We safeguard organisations from evolving cyber threats through expert risk assessments, 
+                        compliance consulting, incident response, and advanced security training.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">
+                            Start Free Assessment
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                        <a href="#services" class="btn-outline">Explore Services</a>
+                    </div>
+                </div>
+                <div class="hero-visual fade-in" style="animation-delay: 200ms">
+                    <div class="shield-container">
+                        <div class="shield-ring"></div>
+                        <div class="shield-ring"></div>
+                        <div class="shield-ring"></div>
+                        <div class="shield-core">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                        </div>
+                        <div class="node">🔒</div>
+                        <div class="node">📡</div>
+                        <div class="node">🔑</div>
+                        <div class="node">⚡</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number" data-count="500">0+</div>
+                    <div class="stat-label">Clients Protected</div>
+                </div>
+                <div class="stat-item fade-in" style="--delay: 100ms">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Threat Detection Rate</div>
+                </div>
+                <div class="stat-item fade-in" style="--delay: 200ms">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Security Monitoring</div>
+                </div>
+                <div class="stat-item fade-in" style="--delay: 300ms">
+                    <div class="stat-number">15min</div>
+                    <div class="stat-label">Avg. Response Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="section-pad" id="services">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Our Services</div>
+                <div class="section-title">Comprehensive cybersecurity<br>for every threat vector</div>
+                <p class="section-subtitle">From vulnerability assessments to compliance frameworks, we provide end-to-end security solutions tailored to your organisation.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Risk Assessment</h3>
+                    <p>Comprehensive analysis of your digital infrastructure to identify vulnerabilities, assess threat levels, and prioritise remediation strategies.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3>Compliance & Governance</h3>
+                    <p>Navigate GDPR, ISO 27001, SOC 2, and industry-specific regulations with expert guidance to ensure full regulatory compliance.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3>Incident Response</h3>
+                    <p>Rapid response team available 24/7 to contain breaches, minimise damage, investigate root causes, and restore normal operations.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3>Data Encryption</h3>
+                    <p>Enterprise-grade encryption solutions for data at rest and in transit. Protect sensitive information with military-standard protocols.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <h3>Security Training</h3>
+                    <p>Empower your workforce with interactive training programmes covering phishing awareness, secure coding, and data handling best practices.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    </div>
+                    <h3>Network Security</h3>
+                    <p>Firewall management, intrusion detection systems, network segmentation, and continuous monitoring to fortify your digital perimeter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── ABOUT / WHY US ─── -->
+    <section class="section-pad about-section" id="about">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Why CyberShield</div>
+                <div class="section-title">Trusted by organisations<br>that can't afford to be breached</div>
+            </div>
+            <div class="about-grid">
+                <div class="about-features fade-in">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🎯</div>
+                        <div>
+                            <h4>Proactive Threat Intelligence</h4>
+                            <p>We detect threats before they reach you using advanced AI-driven monitoring and global threat feeds.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">⚙️</div>
+                        <div>
+                            <h4>Custom Security Architecture</h4>
+                            <p>No cookie-cutter solutions. Every security framework is tailored to your infrastructure and risk profile.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">📋</div>
+                        <div>
+                            <h4>Regulatory Expertise</h4>
+                            <p>Certified professionals ensuring compliance with GDPR, HIPAA, PCI-DSS, ISO 27001, and more.</p>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🔐</div>
+                        <div>
+                            <h4>Confidentiality First</h4>
+                            <p>All engagements are covered under strict NDAs. Your sensitive data never leaves our secured environments.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dot red"></div>
+                            <div class="terminal-dot yellow"></div>
+                            <div class="terminal-dot green"></div>
+                            <span class="terminal-title">cybershield — security-scan</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line"><span class="prompt">$</span> <span class="cmd">cybershield</span> <span class="flag">--scan</span> <span class="cmd">full-audit</span></div>
+                            <div class="terminal-line"><span class="result">⠋ Scanning network endpoints...</span></div>
+                            <div class="terminal-line"><span class="result">⠙ Analysing firewall rules...</span></div>
+                            <div class="terminal-line"><span class="result">⠹ Checking encryption protocols...</span></div>
+                            <div class="terminal-line"><span class="result">⠸ Reviewing access controls...</span></div>
+                            <div class="terminal-line"><span class="result">⠼ Testing intrusion detection...</span></div>
+                            <div class="terminal-line"><span class="success">✓ Scan complete — 0 critical vulnerabilities</span></div>
+                            <div class="terminal-line"><span class="success">✓ Compliance status: GDPR ✓ ISO 27001 ✓</span></div>
+                            <div class="terminal-line"><span class="success">✓ Security score: 97/100</span></div>
+                            <br>
+                            <div class="terminal-line"><span class="prompt">$</span> <span class="cmd">_</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROCESS ─── -->
+    <section class="section-pad" id="process">
+        <div class="container">
+            <div class="fade-in" style="text-align:center">
+                <div class="section-label" style="justify-content:center">Our Process</div>
+                <div class="section-title">How we protect your business</div>
+                <p class="section-subtitle" style="margin: 0 auto">A proven four-step methodology ensuring complete security coverage from assessment to ongoing protection.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card fade-in">
+                    <div class="process-num">STEP 01</div>
+                    <div class="process-icon">🔍</div>
+                    <h3>Discover</h3>
+                    <p>Deep-dive into your current infrastructure, identify assets, map data flows, and understand your threat landscape.</p>
+                </div>
+                <div class="process-card fade-in">
+                    <div class="process-num">STEP 02</div>
+                    <div class="process-icon">📐</div>
+                    <h3>Architect</h3>
+                    <p>Design a bespoke security framework with layered defences, access controls, and encryption tailored to your needs.</p>
+                </div>
+                <div class="process-card fade-in">
+                    <div class="process-num">STEP 03</div>
+                    <div class="process-icon">🚀</div>
+                    <h3>Implement</h3>
+                    <p>Deploy security solutions with minimal disruption. Configure firewalls, monitoring systems, and train your team.</p>
+                </div>
+                <div class="process-card fade-in">
+                    <div class="process-num">STEP 04</div>
+                    <div class="process-icon">🛡</div>
+                    <h3>Monitor & Evolve</h3>
+                    <p>24/7 threat monitoring, regular penetration testing, and continuous improvement as new threats emerge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section class="section-pad testimonials" id="testimonials">
+        <div class="container">
+            <div class="fade-in" style="text-align:center">
+                <div class="section-label" style="justify-content:center">Client Testimonials</div>
+                <div class="section-title">Trusted by industry leaders</div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"CyberShield identified critical vulnerabilities in our system that three other firms missed. Their incident response team contained a breach within 12 minutes. Simply outstanding."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div>
+                            <div class="testimonial-name">Michael Roberts</div>
+                            <div class="testimonial-role">CTO, FinanceHub Ltd</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Their compliance team guided us through GDPR certification seamlessly. What we expected to take 6 months was completed in 8 weeks with zero disruption to operations."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SP</div>
+                        <div>
+                            <div class="testimonial-name">Sarah Patel</div>
+                            <div class="testimonial-role">COO, MedSecure Health</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The security training programme transformed our team's awareness. Phishing click rates dropped 94% within three months. CyberShield is now our permanent security partner."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JW</div>
+                        <div>
+                            <div class="testimonial-name">James Wilson</div>
+                            <div class="testimonial-role">CISO, RetailCorp Global</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CERTIFICATIONS ─── -->
+    <section class="section-pad" id="certifications">
+        <div class="container">
+            <div class="fade-in" style="text-align:center">
+                <div class="section-label" style="justify-content:center">Certifications</div>
+                <div class="section-title">Industry-recognised credentials</div>
+                <p class="section-subtitle" style="margin: 0 auto">Our team holds the most respected certifications in cybersecurity and data protection.</p>
+            </div>
+            <div class="certs-row fade-in">
+                <div class="cert-badge">
+                    <div class="cert-icon">🏅</div>
+                    <div class="cert-name">ISO 27001</div>
+                    <div class="cert-desc">Certified</div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🛡</div>
+                    <div class="cert-name">CISSP</div>
+                    <div class="cert-desc">Certified Staff</div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">✅</div>
+                    <div class="cert-name">SOC 2</div>
+                    <div class="cert-desc">Type II Compliant</div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">🔐</div>
+                    <div class="cert-name">CISA</div>
+                    <div class="cert-desc">Certified Auditors</div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">📜</div>
+                    <div class="cert-name">GDPR</div>
+                    <div class="cert-desc">DPO Qualified</div>
+                </div>
+                <div class="cert-badge">
+                    <div class="cert-icon">⚡</div>
+                    <div class="cert-name">CEH</div>
+                    <div class="cert-desc">Ethical Hackers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── BLOG ─── -->
+    <section class="section-pad" id="blog" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Security Insights</div>
+                <div class="section-title">Latest from our blog</div>
+                <p class="section-subtitle">Expert analysis and actionable advice from our security research team.</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card fade-in">
+                    <div class="blog-thumb">🔒</div>
+                    <div class="blog-body">
+                        <div class="blog-tag">Threat Analysis</div>
+                        <h3>Ransomware in 2026: The Evolving Threat Landscape</h3>
+                        <p>How ransomware groups have adapted their tactics and what your organisation can do to stay protected.</p>
+                        <div class="blog-meta">
+                            <span>March 20, 2026</span>
+                            <span>8 min read</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card fade-in">
+                    <div class="blog-thumb">📋</div>
+                    <div class="blog-body">
+                        <div class="blog-tag">Compliance</div>
+                        <h3>GDPR Compliance Checklist: A Complete Guide for SMEs</h3>
+                        <p>Step-by-step guidance for small and medium enterprises navigating data protection regulations.</p>
+                        <div class="blog-meta">
+                            <span>March 14, 2026</span>
+                            <span>12 min read</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card fade-in">
+                    <div class="blog-thumb">🎓</div>
+                    <div class="blog-body">
+                        <div class="blog-tag">Training</div>
+                        <h3>Why Phishing Simulations Alone Aren't Enough</h3>
+                        <p>Building a genuine security culture requires more than testing — it requires education and empowerment.</p>
+                        <div class="blog-meta">
+                            <span>March 5, 2026</span>
+                            <span>6 min read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section class="section-pad contact-section" id="contact">
+        <div class="container">
+            <div class="fade-in">
+                <div class="section-label">Get In Touch</div>
+                <div class="section-title">Let's secure your future</div>
+                <p class="section-subtitle">Book a free consultation. Our team will assess your current security posture and recommend next steps.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>contact@cybershield.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+44 (0) 20 7946 0958</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>Level 12, Cyber Tower<br>London EC2A 4BX, UK</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">🕐</div>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>We respond to all enquiries within 4 business hours</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required placeholder="John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required placeholder="john@company.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" placeholder="Company Ltd">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Needed</label>
+                            <select id="service">
+                                <option value="">Select a service</option>
+                                <option>Risk Assessment</option>
+                                <option>Compliance & Governance</option>
+                                <option>Incident Response</option>
+                                <option>Data Encryption</option>
+                                <option>Security Training</option>
+                                <option>Network Security</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" required placeholder="Tell us about your security needs..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Enquiry →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-copy">© 2026 CyberShield. All rights reserved. All data handled under strict confidentiality.</div>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── JAVASCRIPT ─── -->
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        document.getElementById('mobileToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Form handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = '✓ Enquiry Sent!';
+            btn.style.background = '#00ff88';
+            setTimeout(() => {
+                btn.textContent = 'Send Enquiry →';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
